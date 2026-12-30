@@ -1,0 +1,17 @@
+{
+  "name": "ARTEX Security Testing",
+  "image": "mcr.microsoft.com/devcontainers/base:debian-12",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "forwardPorts": [8787, 8788],
+  "portsAttributes": {
+    "8787": {"label": "ARTEX Console", "onAutoForward": "openBrowser", "visibility": "private"},
+    "8788": {"label": "ARTEX Traffic Proxy", "visibility": "private"}
+  },
+  "postCreateCommand": "bash .devcontainer/setup-artex.sh"
+}
